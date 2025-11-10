@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> The Calculator By Naveen</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #f3f4f6, #dbeafe);
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #111827;
+      letter-spacing: 2px;
+    }
+
+    .calculator {
+      background: #111827;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    input {
+      width: 100%;
+      height: 60px;
+      font-size: 22px;
+      text-align: right;
+      margin-bottom: 15px;
+      border: none;
+      background: #f9fafb;
+      border-radius: 8px;
+      padding-right: 10px;
+      outline: none;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 70px);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #1f2937;
+      color: white;
+    }
+
+    button:hover {
+      background: #374151;
+    }
+
+    .equal {
+      background-color: #16a34a;
+    }
+
+    .clear {
+      background-color: #dc2626;
+    }
+
+    .del {
+      background-color: #f59e0b;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🧮 CALCULATOR</h1>
+
+  <div class="calculator">
+    <input type="text" class="disp" readonly>
+    <div class="buttons">
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('/')">/</button>
+
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('*')">*</button>
+
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('-')">-</button>
+
+      <button onclick="press('0')">0</button>
+      <button onclick="clr()" class="clear">AC</button>
+      <button onclick="dele()" class="del">DEL</button>
+      <button onclick="calculate()" class="equal">=</button>
+
+      <button onclick="press('+')" style="grid-column: span 4;">+</button>
+    </div>
+  </div>
+
+  <script>
+    const inp = document.querySelector("input");
+
+    function press(value) {
+      inp.value += value;
+    }
+
+    function clr() {
+      inp.value = "";
+    }
+
+    function dele() {
+      inp.value = inp.value.slice(0, -1);
+    }
+
+    function calculate() {
+      try {
+        const result = Function("return " + inp.value)();
+        inp.value = result;
+      } catch {
+        inp.value = "Error";
+      }
+    }
+
+    // Keyboard support
+    document.addEventListener("keydown", (e) => {
+      if (!isNaN(e.key) || "+-*/.".includes(e.key)) {
+        inp.value += e.key;
+      } else if (e.key === "Enter") {
+        calculate();
+      } else if (e.key === "Backspace") {
+        dele();
+      } else if (e.key === "Escape") {
+        clr();
+      }
+    });
+  </script>
+
+</body>
+
+</html>
